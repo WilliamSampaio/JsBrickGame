@@ -3,6 +3,7 @@
 > A retro handheld brick game for the browser. Shoot blocks into the descending wall, complete lines and keep the bricks from reaching the bottom.
 
 [![Play now](https://img.shields.io/badge/play-now-ffb800)](https://williamsampaio.github.io/JsBrickGame/)
+[![Deploy to GitHub Pages](https://github.com/WilliamSampaio/JsBrickGame/actions/workflows/deploy.yml/badge.svg)](https://github.com/WilliamSampaio/JsBrickGame/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![HTML5 Canvas](https://img.shields.io/badge/HTML5-Canvas-E34F26?logo=html5&logoColor=white)
@@ -53,6 +54,10 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000> in your browser. Opening `index.html` directly also works for playing.
 
+## Deployment
+
+Every push to `master` runs the [`deploy.yml`](.github/workflows/deploy.yml) workflow, which publishes the game to GitHub Pages. To enable it on a fork, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+
 ## Project structure
 
 | File | Description |
@@ -62,6 +67,7 @@ Then open <http://localhost:8000> in your browser. Opening `index.html` directly
 | `sound.js` | Background music and audio settings |
 | `style.css` | Page background and canvas positioning |
 | `manifest.json` | PWA manifest (name, icons, colors, orientation) |
+| `.github/workflows/deploy.yml` | Deploys the game to GitHub Pages |
 | `icon-*.png`, `favicon.*` | App and browser icons |
 
 ## Built with
