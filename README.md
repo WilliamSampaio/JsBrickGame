@@ -88,4 +88,8 @@ Ideas, bug reports and pull requests are welcome. Some ideas for new contributio
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+The source code of this project is licensed under the [MIT License](LICENSE). The background music is not covered by this license (see the note below).
+
+---
+
+<sub>**Music copyright notice:** the background music, *Tetris 99 Main Theme*, is not an original work of this project and is not covered by the MIT License. All rights belong to its respective copyright holders. Tetris 99 is published by Nintendo, and Tetris is a registered trademark of The Tetris Company. The track is included only for non-commercial, demonstration purposes. If you are a rights holder and would like it removed, please [open an issue](https://github.com/WilliamSampaio/JsBrickGame/issues).</sub>
