@@ -20,7 +20,7 @@ A wall of bricks moves down one row every few seconds. Your cannon sits at the b
 
 - Each block you fire sticks to the wall where it lands.
 - Fill every gap in a row to **clear the line** and earn **1,000 points**.
-- If the wall reaches the bottom, you lose a life. The spare lives are shown on the right side of the screen.
+- If the wall reaches the bottom, you lose a life, the wall is cleared and your score is kept. The spare lives are shown on the right side of the screen.
 - When you run out of lives, it's **game over**.
 
 ## Controls
@@ -32,15 +32,14 @@ A wall of bricks moves down one row every few seconds. Your cannon sits at the b
 | Pause / resume | `P` | `P` button |
 | Restart | `R` | `R` button |
 
-Music can be muted or have its volume adjusted with the speaker icon at the top of the screen.
+On small screens, the `?` button at the top opens these instructions and pauses the game.
 
 ## Features
 
 - Classic LCD handheld look, drawn entirely on an HTML5 `<canvas>`.
-- Playable on desktop and mobile, with on-screen controls and vibration feedback.
+- Playable on desktop and mobile, with on-screen controls and vibration feedback on supported devices.
 - Responsive 9:16 layout that adapts to any screen size.
 - Installable as an app (PWA): open the game on your phone and choose **Add to Home Screen**.
-- Background music with mute and volume controls.
 
 ## Running locally
 
@@ -62,19 +61,17 @@ Every push to `master` runs the [`deploy.yml`](.github/workflows/deploy.yml) wor
 
 | File | Description |
 |---|---|
-| `index.html` | Page layout, audio settings modal and script loading |
+| `index.html` | Page layout, instructions and script loading |
 | `game01.js` | Game logic: board, wall, cannon, shots, scoring, rendering and input |
-| `sound.js` | Background music and audio settings |
-| `style.css` | Page background and canvas positioning |
+| `style.css` | Page background, canvas positioning and instructions |
 | `manifest.json` | PWA manifest (name, icons, colors, orientation) |
 | `.github/workflows/deploy.yml` | Deploys the game to GitHub Pages |
 | `icon-*.png`, `favicon.*` | App and browser icons |
+| `social-preview.png` | Image shown when the link is shared |
 
 ## Built with
 
 - HTML5 Canvas and vanilla JavaScript for the game itself
-- [Bootstrap 5](https://getbootstrap.com/) for the audio settings modal
-- [jQuery](https://jquery.com/) for the audio controls
 - [DS-Digital](https://www.cdnfonts.com/ds-digital.font) font for the score display
 
 ## Contributing
@@ -88,8 +85,4 @@ Ideas, bug reports and pull requests are welcome. Some ideas for new contributio
 
 ## License
 
-The source code of this project is licensed under the [MIT License](LICENSE). The background music is not covered by this license (see the note below).
-
----
-
-<sub>**Music copyright notice:** the background music, *Tetris 99 Main Theme*, is not an original work of this project and is not covered by the MIT License. All rights belong to its respective copyright holders. Tetris 99 is published by Nintendo, and Tetris is a registered trademark of The Tetris Company. The track is included only for non-commercial, demonstration purposes. If you are a rights holder and would like it removed, please [open an issue](https://github.com/WilliamSampaio/JsBrickGame/issues).</sub>
+The source code of this project is licensed under the [MIT License](LICENSE).

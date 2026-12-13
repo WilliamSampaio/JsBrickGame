@@ -1,6 +1,7 @@
 @import url('https://fonts.cdnfonts.com/css/ds-digital');
 
 body {
+    margin: 0;
     overflow: hidden !important;
     background-image: url("background.jpg");
     background-repeat: no-repeat;
@@ -27,4 +28,80 @@ canvas {
 
 .icon {
     width: 6vh;
+}
+#helpButton {
+    height: 6vh;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    font: bold 4vh Arial, sans-serif;
+    cursor: pointer;
+}
+
+.instructions {
+    display: none;
+}
+
+.instructions,
+#helpDialog {
+    box-sizing: border-box;
+    padding: 20px 24px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(14, 21, 17, .92);
+    color: #fff;
+    font: 16px/1.5 Arial, sans-serif;
+}
+
+.instructions h2,
+#helpDialog h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.instructions ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.instructions li {
+    margin-top: 8px;
+}
+
+kbd {
+    padding: 2px 8px;
+    border: 1px solid #7e8f85;
+    border-radius: 4px;
+}
+
+#helpDialog {
+    max-width: min(320px, 85vw);
+}
+
+#helpDialog button {
+    padding: 10px 24px;
+    border: 0;
+    border-radius: 4px;
+    background: #ffee00;
+    color: #000;
+    font: bold 16px Arial, sans-serif;
+}
+
+/* Wide screens have room beside the game, so the help button is not needed */
+@media (min-width: 1000px) and (min-aspect-ratio: 4/3) {
+    .instructions {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 24px;
+        width: min(280px, calc((100vw - 55vh) / 2 - 48px));
+        translate: 0 -50%;
+    }
+
+    #helpButton {
+        display: none;
+    }
 }
