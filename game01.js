@@ -1,5 +1,7 @@
 const canvas = document.querySelector('canvas')
 const ctx = canvas.getContext('2d')
+const helpButton = document.querySelector('#helpButton')
+const helpDialog = document.querySelector('#helpDialog')
 
 const COLORS = {
     body: 'rgb(14,21,17)',
@@ -264,7 +266,6 @@ function init() {
     resizeGame()
     gameBoardWidth = 10
     gameBoardHeight = 20
-    score = 0
     gun = new Gun(gameBoardHeight)
     shots = []
     wall = new Wall()
@@ -273,9 +274,19 @@ function init() {
     initButtons()
 }
 
+function newGame() {
+    lives = 4
+    score = 0
+    init()
+}
+
+function vibrate() {
+    navigator.vibrate?.([50])
+}
+
 function update() {
 
-    if (gameOver || paused) return
+    if (gameOver || paused || helpDialog.open) return
 
     shots.forEach((b, index) => {
         if (b.pos.y == 0) {
@@ -382,6 +393,7 @@ function shoot() {
 }
 
 function handleKey(e) {
+    if (helpDialog.open) return
     switch (e.code) {
         case 'ArrowLeft':
             move(-1)
@@ -398,16 +410,16 @@ function handleKey(e) {
             }
             break
         case 'KeyR':
-            lives = 4
-            init()
+            newGame()
             break
     }
-    navigator.vibrate([50])
+    vibrate()
 }
 
 addEventListener('keydown', handleKey)
 
 function handleTouch(e) {
+    if (helpDialog.open) return
     let touch = e.touches[0]
     let rect = canvas.getBoundingClientRect()
     buttons.forEach((btn, index) => {
@@ -428,15 +440,22 @@ function handleTouch(e) {
                     }
                     break
                 case 6:
-                    lives = 4
-                    init()
+                    newGame()
                     break
+                default:
+                    return
             }
+            vibrate()
         }
     })
 }
 
 addEventListener('touchstart', handleTouch)
+
+helpButton.addEventListener('click', () => helpDialog.showModal())
+
+// Without this, the focused button would reopen the help when Space is pressed to fire
+helpDialog.addEventListener('close', () => helpButton.blur())
 
 addEventListener('resize', () => {
     resize()
@@ -452,6 +471,6 @@ function run() {
 
 addEventListener('DOMContentLoaded', () => {
     resize()
-    init()
+    newGame()
     run()
 })

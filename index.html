@@ -4,53 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JsBrickGame</title>
-    <meta name="description" content="JsBrickGame PWA">
+    <title>JS Brick Game: retro brick shooter for your browser</title>
+    <meta name="description" content="Play a retro handheld brick game for free. Shoot blocks, clear lines and stop the wall, on desktop or mobile.">
+    <meta property="og:title" content="JS Brick Game">
+    <meta property="og:description" content="Shoot blocks, clear lines and stop the descending wall.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://williamsampaio.github.io/JsBrickGame/">
+    <meta property="og:image" content="https://williamsampaio.github.io/JsBrickGame/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="manifest" href="manifest.json">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <div class="top-menu">
-        <img class="icon" src="volume.png" alt="icon sound settings" data-bs-toggle="modal"
-            data-bs-target="#soundModal">
+        <button id="helpButton" class="icon" type="button" aria-label="How to play">?</button>
         <a href="https://github.com/WilliamSampaio/JsBrickGame" target="_blank">
             <img class="icon" src="github.png" alt="icon github">
         </a>
     </div>
     <canvas></canvas>
-    <!-- Modal -->
-    <div class="modal fade" id="soundModal" tabindex="-1" aria-labelledby="soundModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="soundModalLabel">Audio Settings</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-check form-switch">
-                        <input class="form-check-input" type="checkbox" id="muteAudioControl">
-                        <label class="form-check-label" for="muteAudioControl">Mute Music</label>
-                    </div>
-                    <hr>
-                    <label for="musicVolControl" class="form-label">Music Volume</label>
-                    <input type="range" class="form-range" id="musicVolControl">
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-        crossorigin="anonymous"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
-        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="sound.js"></script>
+    <aside class="instructions">
+        <h2>How to play</h2>
+        <p>Fill the gaps to clear lines before the wall reaches the bottom.</p>
+        <ul>
+            <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> move</li>
+            <li><kbd>Space</kbd> fire</li>
+            <li><kbd>P</kbd> pause</li>
+            <li><kbd>R</kbd> restart</li>
+        </ul>
+    </aside>
+    <dialog id="helpDialog" aria-labelledby="helpTitle">
+        <h2 id="helpTitle">How to play</h2>
+        <p>Fill the gaps to clear lines before the wall reaches the bottom.</p>
+        <p>Use the left and right buttons to move, SPACE to fire, P to pause and R to restart.</p>
+        <form method="dialog"><button type="submit">Play</button></form>
+    </dialog>
     <script src="game01.js"></script>
 </body>
 
